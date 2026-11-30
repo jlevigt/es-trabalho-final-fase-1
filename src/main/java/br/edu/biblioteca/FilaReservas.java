@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Fila de reservas com prioridade para professores e limite máximo de 5 reservas.
+ */
 public class FilaReservas {
 
     private static final int CAPACIDADE_MAXIMA = 5;
@@ -13,9 +16,7 @@ public class FilaReservas {
     private final List<Reserva> fila = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("usuário obrigatório");
-        }
+        exigirUsuario(usuario);
         if (tipo == null) {
             throw new IllegalArgumentException("tipo de usuário obrigatório");
         }
@@ -25,9 +26,10 @@ public class FilaReservas {
         if (fila.size() >= CAPACIDADE_MAXIMA) {
             throw new IllegalStateException("fila de reservas cheia");
         }
-        if (fila.stream().anyMatch(r -> r.usuario().equals(usuario))) {
+        if (indiceDe(usuario) >= 0) {
             throw new IllegalStateException("usuário já está na fila");
         }
+
         if (tipo == TipoUsuario.PROFESSOR) {
             int pos = 0;
             while (pos < fila.size() && fila.get(pos).tipo() == TipoUsuario.PROFESSOR) {
@@ -44,22 +46,18 @@ public class FilaReservas {
     }
 
     public int posicao(String usuario) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("usuário obrigatório");
-        }
-        for (int i = 0; i < fila.size(); i++) {
-            if (fila.get(i).usuario().equals(usuario)) {
-                return i + 1;
-            }
-        }
-        return 0;
+        exigirUsuario(usuario);
+        return indiceDe(usuario) + 1;
     }
 
     public boolean cancelar(String usuario) {
-        if (usuario == null || usuario.isBlank()) {
-            throw new IllegalArgumentException("usuário obrigatório");
+        exigirUsuario(usuario);
+        int idx = indiceDe(usuario);
+        if (idx < 0) {
+            return false;
         }
-        return fila.removeIf(r -> r.usuario().equals(usuario));
+        fila.remove(idx);
+        return true;
     }
 
     public Optional<String> proximo() {
@@ -67,5 +65,20 @@ public class FilaReservas {
             return Optional.empty();
         }
         return Optional.of(fila.remove(0).usuario());
+    }
+
+    private void exigirUsuario(String usuario) {
+        if (usuario == null || usuario.isBlank()) {
+            throw new IllegalArgumentException("usuário obrigatório");
+        }
+    }
+
+    private int indiceDe(String usuario) {
+        for (int i = 0; i < fila.size(); i++) {
+            if (fila.get(i).usuario().equals(usuario)) {
+                return i;
+            }
+        }
+        return -1;
     }
 }
