@@ -105,4 +105,11 @@ class MultaTotalCentavosTest {
     void somaUltrapassaTetoGlobal() {
         assertEquals(10000, regras.multaTotalCentavos(TipoUsuario.ALUNO, new int[]{30, 30, 30}));
     }
+
+    // --- CAIXA-BRANCA (FASE 2) ---
+    @Test
+    @DisplayName("CT-MT-14: Quatro empréstimos [30, 30, 30, 30] garantem soma > 10000 mesmo com loop iniciando em i=1 -> teto 10000 [CB]")
+    void somaQuatroEmprestimosAcionaTetoGlobal() {
+        assertEquals(10000, regras.multaTotalCentavos(TipoUsuario.ALUNO, new int[]{30, 30, 30, 30}));
+    }
 }

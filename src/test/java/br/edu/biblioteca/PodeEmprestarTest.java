@@ -108,4 +108,11 @@ class PodeEmprestarTest {
     void visitanteAtingiuLimite() {
         assertFalse(regras.podeEmprestar(TipoUsuario.VISITANTE, 1, 0, false));
     }
+
+    // --- CAIXA-BRANCA (FASE 2) ---
+    @Test
+    @DisplayName("CT-PE-15: Aluno com multa acima do limite (1001) e atraso ativo (true) -> false [CB]")
+    void alunoMultaAcimaLimiteEComAtrasoAtivo() {
+        assertFalse(regras.podeEmprestar(TipoUsuario.ALUNO, 0, 1001, true));
+    }
 }
