@@ -37,6 +37,10 @@ public class FilaReservas {
         return fila.size();
     }
 
+    public boolean cancelar(String usuario) {
+        return fila.removeIf(r -> r.usuario().equals(usuario));
+    }
+
     public Optional<String> proximo() {
         if (fila.isEmpty()) {
             return Optional.empty();
