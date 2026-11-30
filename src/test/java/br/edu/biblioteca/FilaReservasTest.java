@@ -31,4 +31,19 @@ class FilaReservasTest {
         assertEquals(0, fila.tamanho());
         assertEquals(Optional.empty(), fila.proximo());
     }
+
+    @Test
+    @DisplayName("R3: Professores ficam à frente de todos os alunos, mantendo FIFO entre si")
+    void professoresTemPrioridadeSobreAlunos() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("aluno1", TipoUsuario.ALUNO);
+        fila.reservar("prof1", TipoUsuario.PROFESSOR);
+        fila.reservar("aluno2", TipoUsuario.ALUNO);
+        fila.reservar("prof2", TipoUsuario.PROFESSOR);
+
+        assertEquals(Optional.of("prof1"), fila.proximo());
+        assertEquals(Optional.of("prof2"), fila.proximo());
+        assertEquals(Optional.of("aluno1"), fila.proximo());
+        assertEquals(Optional.of("aluno2"), fila.proximo());
+    }
 }
