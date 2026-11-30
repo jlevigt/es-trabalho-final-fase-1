@@ -1,7 +1,9 @@
 package br.edu.biblioteca;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
@@ -80,5 +82,22 @@ class FilaReservasTest {
         fila.proximo();
         fila.reservar("p6", TipoUsuario.PROFESSOR);
         assertEquals(5, fila.tamanho());
+    }
+
+    @Test
+    @DisplayName("R7: cancelar(usuario) remove e devolve true se presente, ou false se ausente")
+    void cancelarReserva() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        fila.reservar("bruno", TipoUsuario.ALUNO);
+
+        assertFalse(fila.cancelar("carlos"));
+        assertTrue(fila.cancelar("ana"));
+        assertEquals(1, fila.tamanho());
+        assertFalse(fila.cancelar("ana"));
+
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        assertEquals(Optional.of("bruno"), fila.proximo());
+        assertEquals(Optional.of("ana"), fila.proximo());
     }
 }
