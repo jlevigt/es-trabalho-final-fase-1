@@ -100,4 +100,20 @@ class FilaReservasTest {
         assertEquals(Optional.of("bruno"), fila.proximo());
         assertEquals(Optional.of("ana"), fila.proximo());
     }
+
+    @Test
+    @DisplayName("R8: posicao(usuario) devolve posição a partir de 1, ou 0 se ausente")
+    void posicaoNaFila() {
+        FilaReservas fila = new FilaReservas();
+        assertEquals(0, fila.posicao("ana"));
+
+        fila.reservar("ana", TipoUsuario.ALUNO);
+        fila.reservar("prof", TipoUsuario.PROFESSOR);
+        fila.reservar("bruno", TipoUsuario.ALUNO);
+
+        assertEquals(1, fila.posicao("prof"));
+        assertEquals(2, fila.posicao("ana"));
+        assertEquals(3, fila.posicao("bruno"));
+        assertEquals(0, fila.posicao("carlos"));
+    }
 }
