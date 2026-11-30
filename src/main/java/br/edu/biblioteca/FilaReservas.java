@@ -6,6 +6,8 @@ import java.util.Optional;
 
 public class FilaReservas {
 
+    private static final int CAPACIDADE_MAXIMA = 5;
+
     private record Reserva(String usuario, TipoUsuario tipo) {}
 
     private final List<Reserva> fila = new ArrayList<>();
@@ -13,6 +15,9 @@ public class FilaReservas {
     public void reservar(String usuario, TipoUsuario tipo) {
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("visitante não pode reservar");
+        }
+        if (fila.size() >= CAPACIDADE_MAXIMA) {
+            throw new IllegalStateException("fila de reservas cheia");
         }
         if (fila.stream().anyMatch(r -> r.usuario().equals(usuario))) {
             throw new IllegalStateException("usuário já está na fila");
