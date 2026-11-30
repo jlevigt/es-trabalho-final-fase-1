@@ -20,10 +20,10 @@ O projeto cobre três técnicas complementares de Engenharia de Software aplicad
 
 - [`src/main/java/br/edu/biblioteca/`](src/main/java/br/edu/biblioteca/): Código-fonte do sistema (`RegrasBiblioteca.java`, `TipoUsuario.java` e `FilaReservas.java`).
 - [`src/test/java/br/edu/biblioteca/`](src/test/java/br/edu/biblioteca/): Suíte completa em JUnit 5 com **95 testes** (84 da Fase 1 + 2 da Fase 2 + 9 de TDD da `FilaReservasTest.java`).
-- [`PLANO-DE-TESTES.md`](PLANO-DE-TESTES.md): Mapeamento de Partição de Equivalência (PE) e Análise de Valor-Limite (AVL) da Fase 1.
-- [`CAIXA-BRANCA.md`](CAIXA-BRANCA.md): Cobertura JaCoCo antes/depois, CFGs, cálculo de `V(G)` e conjunto-base de caminhos da Fase 2.
-- [`DEFEITOS.md`](DEFEITOS.md): Registro dos **32 defeitos revelados** em `RegrasBiblioteca`, indicando em qual fase cada um foi encontrado.
-- [`USO-DE-IA.md`](USO-DE-IA.md): Relatório de transparência sobre o uso de IA generativa.
+- [`docs/PLANO-DE-TESTES.md`](docs/PLANO-DE-TESTES.md): Mapeamento de Partição de Equivalência (PE) e Análise de Valor-Limite (AVL) da Fase 1.
+- [`docs/CAIXA-BRANCA.md`](docs/CAIXA-BRANCA.md): Cobertura JaCoCo antes/depois, CFGs, cálculo de `V(G)` e conjunto-base de caminhos da Fase 2.
+- [`docs/DEFEITOS.md`](docs/DEFEITOS.md): Registro dos **32 defeitos revelados** em `RegrasBiblioteca`, indicando em qual fase cada um foi encontrado.
+- [`docs/USO-DE-IA.md`](docs/USO-DE-IA.md): Relatório de transparência sobre o uso de IA generativa.
 
 ---
 

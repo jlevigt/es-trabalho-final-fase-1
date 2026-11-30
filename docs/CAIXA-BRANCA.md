@@ -1,7 +1,7 @@
 # Análise de Caixa-Branca e Complexidade Ciclomática — Fase 2
 
 **Projeto:** Sistema de Biblioteca — Engenharia de Software (IFCE)  
-**Classe analisada:** [`RegrasBiblioteca.java`](src/main/java/br/edu/biblioteca/RegrasBiblioteca.java)  
+**Classe analisada:** [`RegrasBiblioteca.java`](../src/main/java/br/edu/biblioteca/RegrasBiblioteca.java)  
 **Ferramenta de cobertura:** JaCoCo `0.8.12` (`mvn clean test`)
 
 ---
@@ -29,8 +29,8 @@
 | **Linhas** | 46 | 46 | 0 | **100,00%** |
 
 **Novos testes adicionados na Fase 2:**
-- `CT-PE-15 [CB]` em [`PodeEmprestarTest.java`](src/test/java/br/edu/biblioteca/PodeEmprestarTest.java): `podeEmprestar(ALUNO, 0, 1001, true)` -> esperado `false`.
-- `CT-MT-14 [CB]` em [`MultaTotalCentavosTest.java`](src/test/java/br/edu/biblioteca/MultaTotalCentavosTest.java): `multaTotalCentavos(ALUNO, new int[]{30, 30, 30, 30})` -> esperado `10000`.
+- `CT-PE-15 [CB]` em [`PodeEmprestarTest.java`](../src/test/java/br/edu/biblioteca/PodeEmprestarTest.java): `podeEmprestar(ALUNO, 0, 1001, true)` -> esperado `false`.
+- `CT-MT-14 [CB]` em [`MultaTotalCentavosTest.java`](../src/test/java/br/edu/biblioteca/MultaTotalCentavosTest.java): `multaTotalCentavos(ALUNO, new int[]{30, 30, 30, 30})` -> esperado `10000`.
   - **Novo defeito revelado:** Ao executar a linha 98, o sistema retornou `5000` (`TETO_MULTA_CENTAVOS`) em vez de `10000` (`TETO_MULTA_TOTAL_CENTAVOS`), registrado em [`DEFEITOS.md`](DEFEITOS.md) como defeito da Fase 2.
 
 ---
