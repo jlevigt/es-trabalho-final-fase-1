@@ -11,6 +11,9 @@ public class FilaReservas {
     private final List<Reserva> fila = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
+        if (tipo == TipoUsuario.VISITANTE) {
+            throw new IllegalStateException("visitante não pode reservar");
+        }
         if (tipo == TipoUsuario.PROFESSOR) {
             int pos = 0;
             while (pos < fila.size() && fila.get(pos).tipo() == TipoUsuario.PROFESSOR) {
