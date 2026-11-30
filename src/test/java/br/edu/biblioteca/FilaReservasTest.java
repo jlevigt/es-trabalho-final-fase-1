@@ -116,4 +116,18 @@ class FilaReservasTest {
         assertEquals(3, fila.posicao("bruno"));
         assertEquals(0, fila.posicao("carlos"));
     }
+
+    @Test
+    @DisplayName("Validação: usuário nulo ou em branco, ou tipo nulo, lançam IllegalArgumentException")
+    void entradasInvalidasLancamIllegalArgumentException() {
+        FilaReservas fila = new FilaReservas();
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar(null, TipoUsuario.ALUNO));
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar("   ", TipoUsuario.ALUNO));
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar("ana", null));
+        assertThrows(IllegalArgumentException.class, () -> fila.reservar(null, TipoUsuario.VISITANTE));
+        assertThrows(IllegalArgumentException.class, () -> fila.posicao(null));
+        assertThrows(IllegalArgumentException.class, () -> fila.posicao(""));
+        assertThrows(IllegalArgumentException.class, () -> fila.cancelar(null));
+        assertThrows(IllegalArgumentException.class, () -> fila.cancelar("  "));
+    }
 }
