@@ -1,14 +1,25 @@
 package br.edu.biblioteca;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 public class FilaReservas {
 
+    private final List<String> fila = new ArrayList<>();
+
+    public void reservar(String usuario, TipoUsuario tipo) {
+        fila.add(usuario);
+    }
+
     public int tamanho() {
-        return 0;
+        return fila.size();
     }
 
     public Optional<String> proximo() {
-        return Optional.empty();
+        if (fila.isEmpty()) {
+            return Optional.empty();
+        }
+        return Optional.of(fila.remove(0));
     }
 }
