@@ -37,6 +37,15 @@ public class FilaReservas {
         return fila.size();
     }
 
+    public int posicao(String usuario) {
+        for (int i = 0; i < fila.size(); i++) {
+            if (fila.get(i).usuario().equals(usuario)) {
+                return i + 1;
+            }
+        }
+        return 0;
+    }
+
     public boolean cancelar(String usuario) {
         return fila.removeIf(r -> r.usuario().equals(usuario));
     }
