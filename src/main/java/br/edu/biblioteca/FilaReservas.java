@@ -14,6 +14,9 @@ public class FilaReservas {
         if (tipo == TipoUsuario.VISITANTE) {
             throw new IllegalStateException("visitante não pode reservar");
         }
+        if (fila.stream().anyMatch(r -> r.usuario().equals(usuario))) {
+            throw new IllegalStateException("usuário já está na fila");
+        }
         if (tipo == TipoUsuario.PROFESSOR) {
             int pos = 0;
             while (pos < fila.size() && fila.get(pos).tipo() == TipoUsuario.PROFESSOR) {
