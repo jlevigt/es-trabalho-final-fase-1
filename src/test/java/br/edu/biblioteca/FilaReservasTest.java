@@ -130,4 +130,17 @@ class FilaReservasTest {
         assertThrows(IllegalArgumentException.class, () -> fila.cancelar(null));
         assertThrows(IllegalArgumentException.class, () -> fila.cancelar("  "));
     }
+
+    @Test
+    @DisplayName("R3 (cobertura): Inserção consecutiva de professores sem alunos na fila mantém ordem FIFO")
+    void professoresConsecutivosSemAlunosNaFila() {
+        FilaReservas fila = new FilaReservas();
+        fila.reservar("prof1", TipoUsuario.PROFESSOR);
+        fila.reservar("prof2", TipoUsuario.PROFESSOR);
+
+        assertEquals(1, fila.posicao("prof1"));
+        assertEquals(2, fila.posicao("prof2"));
+        assertEquals(Optional.of("prof1"), fila.proximo());
+        assertEquals(Optional.of("prof2"), fila.proximo());
+    }
 }
