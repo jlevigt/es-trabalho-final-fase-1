@@ -2,56 +2,43 @@
 
 **Disciplina:** Engenharia de Software  
 **Instituição:** Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE)  
-**Entrega:** Fase 1 — Teste Caixa-Preta (Partição de Equivalência e Análise de Valor-Limite)  
-**Data:** 24 de novembro de 2026  
+**Fases Concluídas:** Fase 1 (Caixa-Preta), Fase 2 (Caixa-Branca) e Fase 3 (TDD)
 
 ---
 
-## 📋 Visão Geral da Entrega
+## 📋 Visão Geral do Projeto
 
-Nesta primeira fase, a equipe recebeu exclusivamente a especificação funcional (**Anexo A do Enunciado**) e o sistema compilado (`lib/biblioteca-1.0.jar`), sem acesso ao código-fonte.
+O projeto cobre três técnicas complementares de Engenharia de Software aplicadas ao domínio de uma biblioteca universitária:
 
-A suíte de testes foi concebida por técnicas rigorosas de **Partição de Equivalência (PE)** e **Análise de Valor-Limite (AVL)**. Conforme a regra de ouro do enunciado, o resultado esperado deriva sempre da especificação: uma falha em teste automatizado contra o JAR defeituoso comprova o sucesso da suíte em revelar um defeito do software.
-
----
-
-## 📁 Estrutura dos Arquivos de Entrega
-
-- [`src/test/java/br/edu/biblioteca/`](src/test/java/br/edu/biblioteca/): Suíte de testes com **84 casos de teste** em JUnit 5 organizados em arquivos dedicados por método (`PrazoDiasTest.java`, `DataDevolucaoTest.java`, `LimiteEmprestimosTest.java`, `MultaCentavosTest.java`, `PodeEmprestarTest.java`, `PodeRenovarTest.java`, `MultaTotalCentavosTest.java`).
-- [`PLANO-DE-TESTES.md`](PLANO-DE-TESTES.md): Mapeamento formal de cada método com suas classes de equivalência (válidas e inválidas), fronteiras de limites e rastreabilidade dos casos de teste (`CT-PD-xx` a `CT-MT-xx`).
-- [`DEFEITOS.md`](DEFEITOS.md): Registro das **31 falhas reveladas**, seguindo estritamente o formato de *uma linha por falha* (Método, Entrada, Resultado Esperado, Resultado Obtido e Classe/Limite).
-- [`USO-DE-IA.md`](USO-DE-IA.md): Relatório de transparência sobre o uso de assistentes de IA generativa, detalhando solicitações, conteúdo aproveitado e refinamentos conceituais aplicados pela equipe.
-- [`SLIDES-APRESENTACAO.md`](SLIDES-APRESENTACAO.md): Slides da apresentação da Fase 1 em formato Markdown (compatível com Marp).
-- [`slides.html`](slides.html): Apresentação interativa em HTML/CSS/JS (100% responsiva e navegável offline com setas do teclado).
+1. **Fase 1 — Teste Caixa-Preta (PE e AVL):** Suíte de **84 casos de teste** derivada exclusivamente da especificação funcional (Anexo A), revelando **31 falhas** no sistema.
+2. **Fase 2 — Teste Caixa-Branca (Cobertura e Complexidade Ciclomática):** Medição com **JaCoCo**, desenho dos Grafos de Fluxo de Controle (CFGs), cálculo de `V(G)` pelas três fórmulas e adição dos testes `CT-PE-15` e `CT-MT-14` para atingir **100% de cobertura de ramos e instruções** em `RegrasBiblioteca`, revelando **1 novo defeito** (total de **32 falhas**).
+3. **Fase 3 — Desenvolvimento Orientado a Testes (TDD):** Implementação incremental da classe [`FilaReservas`](src/main/java/br/edu/biblioteca/FilaReservas.java) seguindo ciclos estritos `[red]` $\rightarrow$ `[green]` $\rightarrow$ `[refactor]` registrados no histórico Git.
 
 ---
 
-## ⚙️ Como Executar a Suíte de Testes
+## 📁 Estrutura dos Arquivos
 
-### Requisitos:
-- **JDK 17** ou superior instalado
+- [`src/main/java/br/edu/biblioteca/`](src/main/java/br/edu/biblioteca/): Código-fonte do sistema (`RegrasBiblioteca.java`, `TipoUsuario.java` e `FilaReservas.java`).
+- [`src/test/java/br/edu/biblioteca/`](src/test/java/br/edu/biblioteca/): Suíte completa em JUnit 5 com **95 testes** (84 da Fase 1 + 2 da Fase 2 + 9 de TDD da `FilaReservasTest.java`).
+- [`PLANO-DE-TESTES.md`](PLANO-DE-TESTES.md): Mapeamento de Partição de Equivalência (PE) e Análise de Valor-Limite (AVL) da Fase 1.
+- [`CAIXA-BRANCA.md`](CAIXA-BRANCA.md): Cobertura JaCoCo antes/depois, CFGs, cálculo de `V(G)` e conjunto-base de caminhos da Fase 2.
+- [`DEFEITOS.md`](DEFEITOS.md): Registro dos **32 defeitos revelados** em `RegrasBiblioteca`, indicando em qual fase cada um foi encontrado.
+- [`USO-DE-IA.md`](USO-DE-IA.md): Relatório de transparência sobre o uso de IA generativa.
+
+---
+
+## ⚙️ Como Executar a Suíte e Gerar o Relatório JaCoCo
+
+### Requisitos
+- **JDK 17** ou superior
 - **Apache Maven 3.8+**
 
-### Comando de Execução:
+### Comando de Execução
 ```bash
 mvn clean test
 ```
 
-### Resultados Esperados:
-```text
-Total de testes executados: 84
-Testes em conformidade:     53
-Falhas esperadas (defeitos): 31
-Resultado final do build:   BUILD SUCCESS (testFailureIgnore ativado)
-```
-
-Os relatórios detalhados da execução do JUnit são gerados automaticamente na pasta `target/surefire-reports/`.
-
----
-
-## 🌐 Reprodutibilidade de Ambiente
-
-A suíte é determinística e imune a discrepâncias de relógio de máquina ou formatação regional:
-1. **Datas Isoladas:** O método `dataDevolucao` manipula estritamente `java.time.LocalDate` (calendário civil ISO-8601 sem componente horário ou fuso horário).
-2. **Moeda em Centavos:** Valores monetários são inteiros primitivos (`int` em centavos: 1000 = R$ 10,00), eliminando imprecisões de ponto flutuante e de formatação monetária (`Locale`).
-3. **Blindagem no Surefire (`pom.xml`):** As propriedades de sistema `<user.timezone>UTC</user.timezone>` e `<file.encoding>UTF-8</file.encoding>` estão fixadas para garantir execução homogênea em qualquer sistema operacional.
+### Resultados Esperados
+- **`RegrasBiblioteca`:** 86 testes executados (54 em conformidade, 32 falhas esperadas que revelam defeitos no código do professor; **100% de cobertura de instruções e ramos**).
+- **`FilaReservasTest`:** 9 testes executados, **0 falhas**.
+- O relatório HTML de cobertura do JaCoCo é gerado em `target/site/jacoco/index.html`.
