@@ -6,10 +6,20 @@ import java.util.Optional;
 
 public class FilaReservas {
 
-    private final List<String> fila = new ArrayList<>();
+    private record Reserva(String usuario, TipoUsuario tipo) {}
+
+    private final List<Reserva> fila = new ArrayList<>();
 
     public void reservar(String usuario, TipoUsuario tipo) {
-        fila.add(usuario);
+        if (tipo == TipoUsuario.PROFESSOR) {
+            int pos = 0;
+            while (pos < fila.size() && fila.get(pos).tipo() == TipoUsuario.PROFESSOR) {
+                pos++;
+            }
+            fila.add(pos, new Reserva(usuario, tipo));
+        } else {
+            fila.add(new Reserva(usuario, tipo));
+        }
     }
 
     public int tamanho() {
@@ -20,6 +30,6 @@ public class FilaReservas {
         if (fila.isEmpty()) {
             return Optional.empty();
         }
-        return Optional.of(fila.remove(0));
+        return Optional.of(fila.remove(0).usuario());
     }
 }
